@@ -171,10 +171,7 @@ def solve_instance_strict(
         out_d = gp.quicksum(xk[d, j, k] for j in C for k in K)
         in_d = gp.quicksum(xk[j, d, k] for j in C for k in K)
         m.addConstr(out_d == in_d)  # (3.11)
-
-        # 业务增强约束：每个配送中心都必须被启用
-        m.addConstr(out_d >= 1, name=f"depot_{d}_must_be_used_out")
-        m.addConstr(in_d >= 1, name=f"depot_{d}_must_be_used_in")
+        # 不强制每个配送中心必须启用，由模型在成本与约束下自主分配启用仓
 
     for j in C:
         for k in K:

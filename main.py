@@ -32,7 +32,7 @@ def main():
             n_customers_sample=args.n_customers,
             n_vehicles=4,
             n_trips=3,
-            time_limit_sec=3600,
+            time_limit_sec=7200,
             mip_gap=0.03,
             verbose=True,
         )
